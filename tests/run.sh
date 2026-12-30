@@ -1220,8 +1220,8 @@ is "--dry-run leaves no marker behind" "$(dry_writes_nothing)" "clean"
 
 # The id rides in both a header and a URL path, so it is reduced to what is legal
 # in both. A slash would retract some other path entirely.
-is "a uuid survives intact"     "$(ntfy_id_safe '3f2a-9c1e_ok.v2')"   '3f2a-9c1e_ok.v2'
-is "a slash cannot escape"      "$(ntfy_id_safe 'a/../b')"            'a..b'
+is "dots become dashes"         "$(ntfy_id_safe '3f2a-9c1e_ok.v2')"   '3f2a-9c1e_ok-v2'
+is "a slash cannot escape"      "$(ntfy_id_safe 'a/../b')"            'a--b'
 is "nor can a newline"          "$(ntfy_id_safe "$(printf 'a\nb')")"  'ab'
 # The charset alone leaves ".." whole, and DELETE on <topic>/.. addresses the
 # topic root rather than a message. Emptied here; retract() declines an empty id.
